@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9eef1">
+<meta name="description" content="BFOM 42 — The countdown to graduation, Benha Faculty of Medicine.">
+<title>BFOM 42 — Graduation Countdown</title>
+<style>
+:root{color-scheme:light;--ink:#572e45;--rose:#a44f70;--paper:#fff9f8;--line:#e9cbd4;--gold:#ac845e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--ink);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 3% 5%,#f1cad7 0%,transparent 44%),radial-gradient(ellipse at 100% 88%,#edccd8 0%,transparent 52%),#fbf3f1;display:flex;flex-direction:column;align-items:center;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:14px;border:1px solid #d4a9b6;border-radius:28px;pointer-events:none;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;width:min(1120px,90%);padding:32px 4px;font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+header span:last-child{color:var(--rose)}
+main{width:min(880px,90%);margin:auto;padding:36px 0 48px;text-align:center;position:relative}
+.symbol{width:64px;height:64px;border:1px solid #d0a38e;display:grid;place-items:center;margin:0 auto 24px;border-radius:50%;font-size:30px;box-shadow:0 0 0 6px #fff6f4;color:var(--gold)}
+.kicker{font-weight:700;letter-spacing:.27em;font-size:12px;color:var(--rose);text-transform:uppercase;margin:0 0 12px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(60px,12vw,148px);line-height:.85;letter-spacing:-.075em;margin:0 0 18px}
+h1 em{font-weight:400;color:var(--rose);letter-spacing:-.1em}
+.subtitle{font-family:Georgia,serif;font-style:italic;font-size:clamp(22px,3.5vw,36px);margin:0;color:#8d4d66}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:29px auto;width: min(300px,80%)}
+.divider:before,.divider:after{content:"";height:1px;background:linear-gradient(to right,transparent,#cda78e);flex:1}.divider:after{transform:scaleX(-1)}
+.timer{display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:10px;background:#fff9f7b0;border:1px solid #fff;padding:12px;border-radius:23px;box-shadow:0 16px 60px #8e365219,0 1px 3px #74364b18}
+.unit{min-width:0;min-height:142px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #e8cfd6;border-radius:13px;background:linear-gradient(155deg,#fffaf9,#f9eaf0)}
+.unit:first-child{background:linear-gradient(145deg,#a45674,#793c5b);color:#fff5f5;border-color:transparent}
+.value{font-family:Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;font-size:clamp(37px,7.3vw,76px);font-weight:400;line-height:1.15;letter-spacing:-.055em}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-top:10px;color:#9b5e77}.unit:first-child .label{color:#f7dce5}
+.date{font-size:14px;letter-spacing:.10em;text-transform:uppercase;margin:23px 0 0;color:#805568;font-weight:600}
+footer{width:90%;padding:20px 0 30px;text-align:center;font-size:12px;letter-spacing:.13em;color:#956e7c}
+.star{position:absolute;font-family:Georgia,serif;font-size:40px;color:#c69a99;pointer-events:none;opacity:.6;animation:glow 4s ease-in-out infinite}
+.s1{top:21%;left:2%;}.s2{right:3%;top:17%;font-size:24px;animation-delay:1s}.s3{right:7%;bottom:8%;font-size:30px;animation-delay:2s}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.9;transform:scale(1.1)}}
+@media(max-width:600px){body:before{inset:7px;border-radius:20px}header{padding:25px 7px;font-size:10px;letter-spacing:.08em;gap:12px}main{width:90%;padding:24px 0 35px}.symbol{width:50px;height:50px;margin-bottom:22px}.timer{gap:6px;padding:7px;border-radius:17px;grid-template-columns:1.25fr repeat(3,1fr)}.unit{min-height:99px;border-radius:10px}.label{font-size:9px;letter-spacing:.08em}.value{font-size:clamp(29px,8vw,46px)}.star{display:none}footer{font-size:10px;padding-bottom:23px}.date{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+</style>
+</head>
+<body>
+<header><span>Benha Faculty of Medicine</span><span>Class of 2027</span></header>
+<main>
+<span class="star s1" aria-hidden="true">✧</span><span class="star s2" aria-hidden="true">✦</span><span class="star s3" aria-hidden="true">✧</span>
+<div class="symbol" aria-hidden="true">✦</div>
+<p class="kicker">The future is ours</p>
+<h1>BFOM <em>42</em></h1>
+<p class="subtitle">Until we become doctors.</p>
+<div class="divider" aria-hidden="true">✦</div>
+<section class="timer" aria-label="Time remaining until graduation">
+<div class="unit"><span class="value" id="days">284</span><span class="label">Days</span></div>
+<div class="unit"><span class="value" id="hours">00</span><span class="label">Hours</span></div>
+<div class="unit"><span class="value" id="minutes">00</span><span class="label">Minutes</span></div>
+<div class="unit"><span class="value" id="seconds">00</span><span class="label">Seconds</span></div>
+</section>
+<p class="date">02 October 2027 · Graduation Day</p>
+</main>
+<footer>BFOM 42 GIRLS &nbsp; · &nbsp; BENHA UNIVERSITY</footer>
+<script>
+const target = new Date('2027-10-02T23:59:59+03:00').getTime();
+const ids=['days','hours','minutes','seconds'].map(id=>document.getElementById(id));
+function tick(){
+const left=Math.max(0,Math.floor((target-Date.now())/1000));
+const values=[Math.floor(left/86400),Math.floor(left%86400/3600),Math.floor(left%3600/60),left%60];
+values.forEach((v,i)=>ids[i].textContent=String(v).padStart(i===0?1:2,'0'));
+if(left===0) document.querySelector('.subtitle').textContent='Congratulations, BFOM 42!';
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
