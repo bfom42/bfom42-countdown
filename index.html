@@ -26,13 +26,53 @@ h1 em{font-weight:400;color:var(--rose);letter-spacing:-.1em}
 .unit:first-child{background:linear-gradient(145deg,#a45674,#793c5b);color:#fff5f5;border-color:transparent}
 .value{font-family:Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;font-size:clamp(37px,7.3vw,76px);font-weight:400;line-height:1.15;letter-spacing:-.055em}
 .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-top:10px;color:#9b5e77}.unit:first-child .label{color:#f7dce5}
-.date{font-size:14px;letter-spacing:.10em;text-transform:uppercase;margin:23px 0 0;color:#805568;font-weight:600}
+.date-picker{border:0;padding:0;margin:24px auto 0;max-width:420px;min-width:0}
+.date-picker legend{margin:0 auto 12px;padding:0 8px;font-size:14px;font-weight:600;color:#805568}
+.date-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px;border:1px solid #e8cfd6;border-radius:15px;background:#fff9f8b0}
+.date-option{position:relative;cursor:pointer;min-width:0}
+.date-option input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.date-option span{display:block;border:1px solid transparent;border-radius:10px;padding:13px 8px;font-size:14px;line-height:1.3;font-weight:600;color:#805568;transition:background .2s,color .2s}
+.date-option input:checked+span{background:#8e4867;color:#fff;border-color:#8e4867;box-shadow:0 3px 10px #8e486726}
+.date-option input:focus-visible+span{outline:2px solid #8e4867;outline-offset:3px}
+.date-option:hover input:not(:checked)+span{background:#f4e1e8}
 footer{width:90%;padding:20px 0 30px;text-align:center;font-size:12px;letter-spacing:.13em;color:#956e7c}
 .star{position:absolute;font-family:Georgia,serif;font-size:40px;color:#c69a99;pointer-events:none;opacity:.6;animation:glow 4s ease-in-out infinite}
 .s1{top:21%;left:2%;}.s2{right:3%;top:17%;font-size:24px;animation-delay:1s}.s3{right:7%;bottom:8%;font-size:30px;animation-delay:2s}
 @keyframes glow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.9;transform:scale(1.1)}}
-@media(max-width:600px){body:before{inset:7px;border-radius:20px}header{padding:25px 7px;font-size:10px;letter-spacing:.08em;gap:12px}main{width:90%;padding:24px 0 35px}.symbol{width:50px;height:50px;margin-bottom:22px}.timer{gap:6px;padding:7px;border-radius:17px;grid-template-columns:1.25fr repeat(3,1fr)}.unit{min-height:99px;border-radius:10px}.label{font-size:9px;letter-spacing:.08em}.value{font-size:clamp(29px,8vw,46px)}.star{display:none}footer{font-size:10px;padding-bottom:23px}.date{font-size:12px}}
+@media(max-width:600px){body:before{inset:7px;border-radius:20px}header{padding:25px 7px;font-size:10px;letter-spacing:.08em;gap:12px}main{width:90%;padding:24px 0 35px}.symbol{width:50px;height:50px;margin-bottom:22px}.timer{gap:6px;padding:7px;border-radius:17px;grid-template-columns:1.25fr repeat(3,1fr)}.unit{min-height:99px;border-radius:10px}.label{font-size:9px;letter-spacing:.08em}.value{font-size:clamp(29px,8vw,46px)}.star{display:none}footer{font-size:10px;padding-bottom:23px}.date-option span{font-size:13px;padding:12px 5px}}
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
+
+h1 button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+h1 button:focus-visible{outline:2px solid var(--rose);outline-offset:8px;border-radius:5px}
+[hidden]{display:none!important}
+.private-message{font-family:Georgia,serif;font-size:clamp(19px,3vw,26px);font-style:italic;line-height:1.55;margin:26px auto 0;max-width:580px;color:#674b91}
+.private-exit{margin:20px auto 0;font:inherit;font-size:13px;color:#674b91;background:none;border:1px solid #c6b5e2;border-radius:30px;padding:10px 18px;cursor:pointer}
+body.personal{--ink:#44305e;--rose:#825cb0;--gold:#b692cd;background:radial-gradient(ellipse at 4% 5%,#e4d4fa 0%,transparent 44%),radial-gradient(ellipse at 100% 88%,#d9c4ef 0%,transparent 52%),#f9f4ff}
+body.personal:before{border-color:#c3addf}
+body.personal .symbol{border-color:#bba0d4;box-shadow:0 0 0 6px #f9f3ff;color:#9169b8}
+body.personal .subtitle{color:#76559c}
+body.personal h1{font-size:clamp(48px,9vw,108px);line-height:.98;letter-spacing:-.065em}
+body.personal h1 em{display:block;font-size:.64em;letter-spacing:-.035em}
+body.personal .timer{background:#fbf7ffbd;box-shadow:0 16px 60px #68429a20}
+body.personal .unit{border-color:#d9c9eb;background:linear-gradient(155deg,#fffaff,#eee3f9)}
+body.personal .unit:first-child{background:linear-gradient(145deg,#9570c6,#5f3d92);border-color:transparent}
+body.personal .label,body.personal .date-picker legend,body.personal .date-option span{color:#71549a}
+body.personal .unit:first-child .label{color:#f4eaff}
+body.personal .date-options{border-color:#d9c9eb;background:#fbf7ffb0}
+body.personal .date-option input:checked+span{background:#7853a8;border-color:#7853a8;color:#fff;box-shadow:0 3px 10px #7853a826}
+body.personal .date-option:hover input:not(:checked)+span{background:#eee3f9}
+body.personal .date-option input:focus-visible+span{outline-color:#7853a8}
+body.personal footer,body.personal .star{color:#9879b4}
+dialog{max-width:min(390px,calc(100vw - 38px));width:100%;border:1px solid #e9cbd4;border-radius:22px;padding:25px;color:var(--ink);background:#fff9f8;box-shadow:0 20px 90px #572e4540;text-align:left}
+dialog::backdrop{background:#572e4560;backdrop-filter:blur(5px)}
+dialog h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:0 0 18px}
+dialog label{display:block;font-size:14px;margin-bottom:8px;font-weight:600}
+dialog input{width:100%;border:1px solid #d4a9b6;border-radius:10px;font:inherit;padding:13px;background:white;color:var(--ink)}
+.dialog-actions{display:flex;gap:9px;margin-top:20px}
+.dialog-actions button{font:inherit;font-weight:600;border:1px solid #d4a9b6;padding:11px 16px;border-radius:10px;cursor:pointer;background:none;color:var(--ink)}
+.dialog-actions button[type=submit]{flex:1;background:#8e4867;color:white;border-color:#8e4867}
+.dialog-actions button:disabled{opacity:.65;cursor:wait}
+#unlock-status{font-size:13px;color:#9b3051;margin:10px 0 0;min-height:1em}
 </style>
 </head>
 <body>
@@ -41,7 +81,7 @@ footer{width:90%;padding:20px 0 30px;text-align:center;font-size:12px;letter-spa
 <span class="star s1" aria-hidden="true">✧</span><span class="star s2" aria-hidden="true">✦</span><span class="star s3" aria-hidden="true">✧</span>
 <div class="symbol" aria-hidden="true">✦</div>
 <p class="kicker">The future is ours</p>
-<h1>BFOM <em>42</em></h1>
+<h1><button id="heading-trigger" type="button"><span id="heading-main">BFOM</span> <em id="heading-tail">42</em></button></h1>
 <p class="subtitle">Until we become doctors.</p>
 <div class="divider" aria-hidden="true">✦</div>
 <section class="timer" aria-label="Time remaining until graduation">
@@ -50,19 +90,125 @@ footer{width:90%;padding:20px 0 30px;text-align:center;font-size:12px;letter-spa
 <div class="unit"><span class="value" id="minutes">00</span><span class="label">Minutes</span></div>
 <div class="unit"><span class="value" id="seconds">00</span><span class="label">Seconds</span></div>
 </section>
-<p class="date">02 October 2027 · Graduation Day</p>
+<fieldset class="date-picker">
+<legend>Choose your graduation date</legend>
+<div class="date-options">
+<label class="date-option"><input type="radio" name="graduation-date" value="2" checked><span>2 Oct 2027</span></label>
+<label class="date-option"><input type="radio" name="graduation-date" value="3"><span>3 Oct 2027</span></label>
+</div>
+</fieldset>
+<p class="private-message" id="personal-message" hidden></p>
+<button class="private-exit" id="personal-exit" type="button" hidden>Back to BFOM 42</button>
 </main>
+<dialog id="access-dialog">
+<form id="access-form">
+<h2>Enter password</h2>
+<label for="access-code">Password</label>
+<input id="access-code" type="password" inputmode="numeric" autocomplete="off" required>
+<p id="unlock-status" role="status"></p>
+<div class="dialog-actions"><button type="button" id="access-cancel">Cancel</button><button type="submit" id="access-submit">Unlock</button></div>
+</form>
+</dialog>
 <footer>BFOM 42 GIRLS &nbsp; · &nbsp; BENHA UNIVERSITY</footer>
 <script>
-const target = new Date('2027-10-02T23:59:59+03:00').getTime();
+const targets = {
+  '2': new Date('2027-10-02T23:59:59+03:00').getTime(),
+  '3': new Date('2027-10-03T23:59:59+03:00').getTime()
+};
+const storageKey = 'bfom42-graduation-date';
+const choices = [...document.querySelectorAll('input[name="graduation-date"]')];
+let selected = '2';
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved === '2' || saved === '3') selected = saved;
+} catch (_) {}
+choices.forEach(choice => {
+  choice.checked = choice.value === selected;
+  choice.addEventListener('change', () => {
+    if (!choice.checked) return;
+    selected = choice.value;
+    try { localStorage.setItem(storageKey, selected); } catch (_) {}
+    tick();
+  });
+});
+let personalMode = false;
 const ids=['days','hours','minutes','seconds'].map(id=>document.getElementById(id));
 function tick(){
-const left=Math.max(0,Math.floor((target-Date.now())/1000));
+const left=Math.max(0,Math.floor((targets[selected]-Date.now())/1000));
 const values=[Math.floor(left/86400),Math.floor(left%86400/3600),Math.floor(left%3600/60),left%60];
 values.forEach((v,i)=>ids[i].textContent=String(v).padStart(i===0?1:2,'0'));
-if(left===0) document.querySelector('.subtitle').textContent='Congratulations, BFOM 42!';
+document.querySelector('.subtitle').textContent = personalMode ? (left === 0 ? 'Congratulations!' : 'Until you become a doctor.') : (left === 0 ? 'Congratulations, BFOM 42!' : 'Until we become doctors.');
 }
 tick();setInterval(tick,1000);
+const envelope={salt:'odjWZQOFx5efx+rSImH3lQ==',iv:'OtZiwsKZV7evvgy8',ciphertext:'6aNsSXsqmoPkXU+Ci3lhjwbkyeCm6SsiDUY939CcT2syXRhn5/1YYfaRzIhfoW/0yQuRXh8DcFCvqUXtsyN1k6rkDcxOzGJIu57u6+hYVkApW0jFMwcswQ/sFeDPMZpwvZ3w/JeSP7Iz335qLDjsH9yyWPKHAdrjKd8='};
+const from64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+async function decryptContent(password){
+  const subtle=globalThis.crypto?.subtle;
+  if(!subtle) throw new Error('HTTPS required');
+  const base=await subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await subtle.deriveKey({name:'PBKDF2',salt:from64(envelope.salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await subtle.decrypt({name:'AES-GCM',iv:from64(envelope.iv)},key,from64(envelope.ciphertext));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+const trigger=document.getElementById('heading-trigger');
+const dialog=document.getElementById('access-dialog');
+const passwordInput=document.getElementById('access-code');
+const status=document.getElementById('unlock-status');
+const unlockButton=document.getElementById('access-submit');
+const message=document.getElementById('personal-message');
+const exitButton=document.getElementById('personal-exit');
+let pressTimer,attempt=0;
+function stopPress(){clearTimeout(pressTimer)}
+function showAccess(){
+  stopPress();
+  if(personalMode || dialog.open) return;
+  passwordInput.value=''; status.textContent=''; unlockButton.disabled=false;
+  dialog.showModal();passwordInput.focus();
+}
+trigger.addEventListener('pointerdown',event=>{
+  if(event.button!==0 || personalMode)return;
+  stopPress();pressTimer=setTimeout(showAccess,1000);
+});
+['pointerup','pointercancel','pointerleave'].forEach(event=>trigger.addEventListener(event,stopPress));
+trigger.addEventListener('contextmenu',event=>event.preventDefault());
+trigger.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();showAccess()}
+});
+document.getElementById('access-cancel').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{attempt++;passwordInput.value='';unlockButton.disabled=false;status.textContent=''});
+document.getElementById('access-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const current=++attempt;
+  unlockButton.disabled=true;status.textContent='Unlocking…';
+  try{
+    const content=await decryptContent(passwordInput.value);
+    if(current!==attempt || !dialog.open)return;
+    personalMode=true;
+    document.body.classList.add('personal');
+    document.getElementById('heading-main').textContent=content.title;
+    document.getElementById('heading-tail').textContent=content.suffix;
+    document.title=content.title+' '+content.suffix;
+    message.textContent=content.message;message.hidden=false;
+    exitButton.hidden=false;
+    document.querySelector('.symbol').textContent='♡';
+    dialog.close();tick();
+  }catch(error){
+    if(current!==attempt || !dialog.open)return;
+    status.textContent=error.message==='HTTPS required'?'Open the HTTPS website to unlock.':'Incorrect password.';
+    passwordInput.select();
+    unlockButton.disabled=false;
+  }
+});
+exitButton.addEventListener('click',()=>{
+  personalMode=false;
+  document.body.classList.remove('personal');
+  document.getElementById('heading-main').textContent='BFOM';
+  document.getElementById('heading-tail').textContent='42';
+  document.title='BFOM 42 — Graduation Countdown';
+  document.querySelector('.symbol').textContent='✦';
+  message.hidden=true;message.textContent='';exitButton.hidden=true;tick();
+});
+
 </script>
 </body>
 </html>
